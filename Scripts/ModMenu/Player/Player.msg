@@ -15,6 +15,7 @@ Items[ref 6 8][e]
 Social Stats[ref 7 9][e]
 Confidants[ref 8 10][e]
 Set Security Level[ref 9 11][e]
+Set Character Level[ref 10 12][e]// Royal
 
 [dlg GENERIC_HELP_2]
 Change Joker's field GAP/GMD,
@@ -60,8 +61,15 @@ Select a Confidant and set your
 Set the percentage of the Palace
 [n]Security Level Gauge.[e]
 
+[dlg GENERIC_HELP_12]
+Set the level (1 - 99) of Joker
+[n]or any party member.[e]// Royal
+
 [dlg Title_Yen]
 Add Yen (7 Digits)[w][e]
 
 [dlg Title_Security]
 Security Level (3 Digits)[w][e]
+
+[dlg Title_Level]
+Character Level (2 Digits)[w][e]

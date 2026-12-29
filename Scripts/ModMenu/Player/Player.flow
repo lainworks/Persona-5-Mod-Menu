@@ -52,6 +52,11 @@ void PlayerMenu()
                 // Set Security Level
                 SetSecurityLevel();
                 break;
+            /* Royal Start */
+            case 10:
+                PlayerSetLevel();
+                break;
+            /* Royal End */
         }
     }
 }
@@ -103,3 +108,24 @@ void SetTeamName()
     CALL_PHANTOM_NAME_ENTRY();
     END_IME_DRIVER();
 }
+
+/* Royal Start */
+void PlayerSetLevel()
+{
+    while (true && !PAD_CHK_PRESS(PadButton.L2))
+    {
+        SetConfidantNames();
+        int sel = NameMenu(Title_Units, Options_Units);
+        if (sel == -1)
+            return;
+
+        int lv = NumberMenu(2, Title_Level);
+        if (lv <= 0)
+            continue;
+        if (lv > 99)
+            lv = 99;
+
+        SET_HUMAN_LV(sel + 1, lv);
+    }
+}
+/* Royal End */
