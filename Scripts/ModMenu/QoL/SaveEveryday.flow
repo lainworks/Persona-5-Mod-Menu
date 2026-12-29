@@ -3,7 +3,7 @@ void EveryMorning_hook()
     CallOriginalEveryMorning();
     if (BIT_CHK(Flag.Section5 + 452))
     {
-        CALL_STAMP_SAVE(2);
+        CALL_STAMP_SAVE(1);
     }
 }
 
