@@ -8,9 +8,12 @@ You can expect a full release as soon as bugs have been sufficiently fixed ([tra
 ![Image of the menu ingame](https://cdn.discordapp.com/attachments/428021649246388224/447597680018063372/unknown.png)
 ## Notable Features
 - Add Personas, add skills to any party member's currently equipped Persona, delete all Personas currently in the protagonist's stock
-- Add points to your stats (Knowledge, Guts, Charm etc.)
+- Add points to your stats (Knowledge, Guts, Charm etc.) or max all social stats at once
 - Add a specified quantity of any item, armor, weapon etc.
-- Change your rank with any confidant and unlock their abilities instantly
+- Change your rank with any confidant (including Faith & Councillor), +1 rank up, unlock, or max all confidants
+- Add or remove active party members, and set any party member's level (Royal)
+- Quality of Life menu: toggleable Save Anywhere (quick-save with Start/+), Save Everyday morning prompt, Skip Velvet Room Game Over cutscene (straight to Retry menu), Find a Friend confidant status & warp menu (with Palace/Mementos warp guard), and Full Heal Party HP/SP
+- Royal Facilities Anywhere: open Velvet Room Fusion (normal & Fusion Alarm), Jose's Mementos Shop, Challenge Battles, and Thieves Den Awards from the Royal submenu
 - Change the protagonist's/team's name at any time
 - Clip through walls and explore hidden areas
 - Load encounters, music, fields, events, animations, effects and models from filename IDs
@@ -74,12 +77,14 @@ By integrating all this functionality into a single program that lives in the sa
 No, incompatible features are simply removed when building for PS3. If you want to add Royal features to the PS3 version, check out the [Persona 5 EX mod](https://gamebanana.com/wips/57221) by DeathChaos25.
 
 ### What features are specific to Royal?
-At present, the Royal version is more or less identical to the PS3 version. But planned special features for Royal include:
-- Support for managing new Confidants, Party Members, Items, Skills, Personas, Bosses etc.
-- Setting the player level (this was previously not possible through flowscript on PS3)
-- Use of the Theives Tool menu in palaces/mementos (replaces the Auto-Recover function from PS3)
-- More?
-You can already load Royal-specific fields/events/battles and toggle Royal-specific flags by filename.
+In addition to loading Royal-specific fields/events/battles and toggling Royal-specific flags by filename, the Royal build currently includes:
+- Setting any party member's level directly from the Player menu (`SET_HUMAN_LV`)
+- Managing Royal Confidants (Faith & Councillor) alongside rank up, unlock, and max all
+- Royal Facilities Anywhere from the Royal submenu (Velvet Room Fusion, Fusion Alarm, Jose's Mementos Shop, Challenge Battles, and Thieves Den Awards)
+- QoL submenu extensions (toggleable Save Anywhere, Save Everyday, Velvet Room Game Over skip, Find a Friend, and Full Heal Party)
+
+Planned / future Royal additions:
+- Use of the Thieves Tool menu in palaces/mementos (replaces the Auto-Recover function from PS3)
 
 ### Where can I get help?
 If you have questions about editing flowscript, you can check out [this guide](https://docs.shrinefox.com/flowscript/intro-to-scripting).  
