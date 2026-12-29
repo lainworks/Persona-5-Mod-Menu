@@ -9,6 +9,7 @@ Save Now[ref 0 1][e]
 Toggle Save Anywhere (Start)[ref 1 2][e]
 Toggle VR Game Over Skip[ref 2 3][e]
 Toggle Save Everyday[ref 3 4][e]
+Full Heal (HP / SP)[ref 4 5][e]
 
 [dlg GENERIC_HELP_1]
 Open the Save menu right now
@@ -28,3 +29,10 @@ Skip the Velvet Room cutscene
 Automatically open the Save
 [n]screen at the start of every
 [n]morning.[e]
+
+[dlg GENERIC_HELP_5]
+Fully restore HP, SP, and
+[n]ailments for the entire party.[e]
+
+[dlg Message_FullHealDone]
+Party HP and SP fully restored.[w][e]

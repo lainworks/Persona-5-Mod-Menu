@@ -21,6 +21,10 @@ void QoLMenu()
             case 3:
                 ToggleQoLFlag(Flag.Section5 + 452);
                 break;
+            case 4:
+                RECOVERY_ALL();
+                SystemMessage(Message_FullHealDone);
+                break;
         }
     }
 }
