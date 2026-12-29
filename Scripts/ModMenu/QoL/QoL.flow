@@ -15,6 +15,9 @@ void QoLMenu()
             case 1:
                 ToggleQoLFlag(Flag.Section5 + 450);
                 break;
+            case 2:
+                ToggleQoLFlag(Flag.Section5 + 451);
+                break;
         }
     }
 }

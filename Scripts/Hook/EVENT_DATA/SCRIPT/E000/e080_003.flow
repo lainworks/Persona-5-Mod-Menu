@@ -1,0 +1,13 @@
+import("../../../../../Assets/Royal/event_data/script/e000/e080_003.bf");
+
+void vr_skip_check()
+{
+    if (BIT_CHK(Flag.Section5 + 451))
+    {
+        EVT_SET_LOCAL_DATA(0, 1);
+    }
+    else
+    {
+        EVT_SET_LOCAL_DATA(0, 0);
+    }
+}

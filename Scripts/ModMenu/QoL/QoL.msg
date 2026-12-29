@@ -7,6 +7,7 @@ QoL Extensions[w][e]
 [sel Options_QoL]
 Save Now[ref 0 1][e]
 Toggle Save Anywhere (Start)[ref 1 2][e]
+Toggle VR Game Over Skip[ref 2 3][e]
 
 [dlg GENERIC_HELP_1]
 Open the Save menu right now
@@ -16,3 +17,8 @@ Open the Save menu right now
 Toggle quick-saving on the
 [n]Start/+ button. When OFF,
 [n]normal Start behavior runs.[e]
+
+[dlg GENERIC_HELP_3]
+Skip the Velvet Room cutscene
+[n]on Game Over and jump straight
+[n]to the Retry/Load prompt.[e]
