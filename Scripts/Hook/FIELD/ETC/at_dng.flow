@@ -23,9 +23,12 @@ void at_dng_square_menu_hook()
 
 void at_dng_start_menu_hook()
 {
-	FLD_PANEL_DISP( 0 );
-	SAVE();
-	SAVE_UI_SYNC();
-	SAVE_SYNC();
-	FLD_PANEL_DISP( 1 );
+    if (BIT_CHK(Flag.Section5 + 450))
+    {
+        SaveAnywhereNow();
+    }
+    else
+    {
+        at_dng_start_menu();
+    }
 }

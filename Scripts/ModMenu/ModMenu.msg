@@ -15,6 +15,7 @@ Flags[ref 6 7][e]
 Spawn[ref 7 8][e]
 About[ref 8 9][e]
 Royal[ref 9 10][e]// Royal
+QoL Extensions[ref 10 11][e]
 
 [dlg GENERIC_HELP_1]
 View your IM messages[n]or auto heal the party,
@@ -64,6 +65,11 @@ Show some info about the
 [dlg GENERIC_HELP_10]
 View options exclusive
 [n]to Persona 5 Royal.[e]
+
+[dlg GENERIC_HELP_11]
+Toggle quality-of-life mods
+[n]such as Save Anywhere,
+[n]skip options, and more.[e]
 
 [dlg Message_About]
 [clr 9]Persona 5 Mod Menu[clr 0] by [clr 6]ShrineFox[clr 0]

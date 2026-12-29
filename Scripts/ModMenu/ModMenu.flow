@@ -9,6 +9,7 @@ import("Camera/Camera.flow");
 import("Flags/Flags.flow");
 import("Spawn/Spawn.flow");
 import("Player/Player.flow");
+import("QoL/QoL.flow");
 /* Royal Start */
 import("Royal/Royal.flow");
 /* Royal End */
@@ -89,6 +90,10 @@ void ModMenuDisplay()
                 RoyalMenu();
                 break;
             /* Royal End */
+            case 10:
+                // ModMenu/QoL/QoL.flow
+                QoLMenu();
+                break;
         }
     }
 }

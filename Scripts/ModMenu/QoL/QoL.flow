@@ -1,0 +1,35 @@
+import("QoL.msg");
+
+void QoLMenu()
+{
+    while (true && !PAD_CHK_PRESS(PadButton.L2))
+    {
+        int selection = DescriptionMenu(Title_QoL, Options_QoL);
+        switch (selection)
+        {
+            case -1:
+                return;
+            case 0:
+                SaveAnywhereNow();
+                return;
+            case 1:
+                ToggleQoLFlag(Flag.Section5 + 450);
+                break;
+        }
+    }
+}
+
+void SaveAnywhereNow()
+{
+    FLD_PANEL_DISP(0);
+    SAVE();
+    SAVE_UI_SYNC();
+    SAVE_SYNC();
+    FLD_PANEL_DISP(1);
+}
+
+void ToggleQoLFlag(int flagId)
+{
+    ToggleFlag(flagId, false);
+    FlagStatus(flagId);
+}
