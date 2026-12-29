@@ -1,0 +1,8 @@
+void EveryMorning_hook()
+{
+    EveryMorning();
+    if (BIT_CHK(Flag.Section5 + 452))
+    {
+        CALL_STAMP_SAVE(2);
+    }
+}
