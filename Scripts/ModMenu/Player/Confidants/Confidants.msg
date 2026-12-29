@@ -6,20 +6,38 @@ Confidants[w][e]
 
 [sel Options_Confidants]
 Set Rank[ref 0 2][e]
-Toggle Romance Route[ref 1 3][e]
-Set Friendzone Id[ref 2 4][e]
+Rank Up (+1)[ref 1 3][e]
+Unlock Confidant[ref 2 4][e]
+Max All Confidants[ref 3 5][e]
+Toggle Romance Route[ref 4 6][e]
+Set Friendzone Id[ref 5 7][e]
 
 [dlg GENERIC_HELP_2]
 Choose a Confidant and
 [n]change their current
-[n]Rank (0 - 10).[e]
+[n]Rank (1 - 10).[e]
 
 [dlg GENERIC_HELP_3]
+Increase a Confidant's
+[n]Rank by 1 and top up
+[n]their affinity points.[e]
+
+[dlg GENERIC_HELP_4]
+Unlock/open a Confidant
+[n]Arcana without advancing
+[n]their Rank.[e]
+
+[dlg GENERIC_HELP_5]
+Unlock and set every
+[n]Confidant Arcana to
+[n]Rank 10.[e]
+
+[dlg GENERIC_HELP_6]
 Choose a romance-able
 [n]Confidant and switch their
 [n]romance route on/off.[e]
 
-[dlg GENERIC_HELP_4]
+[dlg GENERIC_HELP_7]
 Choose a romance-able
 [n]Confidant and switch to their
 [n]friendzone arcana Id.[e]
@@ -149,3 +167,9 @@ Enter the desired Confidant rank.[w][e]
 
 [dlg Title_ConfidantFriend]
 Input Confidant Id[w][e]
+
+[dlg Message_ConfidantMaxAll]
+Set all Confidants to Rank 10?[w][e]
+
+[dlg Message_ConfidantMaxAllDone]
+All Confidants set to Rank 10.[w][e]

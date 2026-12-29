@@ -13,33 +13,53 @@ void ConfidantsMenu()
                 ConfidantRankMenu();
                 break;
             case 1:
-                RomanceRouteMenu();
+                ConfidantRankUpMenu();
                 break;
             case 2:
+                ConfidantUnlockMenu();
+                break;
+            case 3:
+                ConfidantMaxAll();
+                break;
+            case 4:
+                RomanceRouteMenu();
+                break;
+            case 5:
                 FriendzoneMenu();
                 break;
         }
     }
 }
 
-void ConfidantRankMenu()
+int SelectConfidantId()
 {
     SetConfidantNames();
-    int cmmId = DescriptionMenu(Title_ConfidantRank, Options_ConfidantRank) + 1;
-	
-	if (cmmId == 22)
-		cmmId = 33;
-		
-	else if (cmmId == 23)
-		cmmId = 35;
+    int sel = DescriptionMenu(Title_ConfidantRank, Options_ConfidantRank);
+    if (sel < 0)
+        return -1;
+
+    int cmmId = sel + 1;
+    if (cmmId == 22)
+        cmmId = 33;
+    else if (cmmId == 23)
+        cmmId = 35;
 
     if (cmmId <= 0 || (cmmId >= 22 && cmmId <= 32))
+        return -1;
+
+    return cmmId;
+}
+
+void ConfidantRankMenu()
+{
+    int cmmId = SelectConfidantId();
+    if (cmmId == -1)
         return;
 
     SystemMessage(Message_ConfidantRank);
     int lvl = NumberMenuTen();
 
-    if (lvl == 0)
+    if (lvl <= 0)
         return;
 
     CMM_RANKUP(cmmId, lvl, 1);
@@ -51,6 +71,67 @@ void ConfidantRankMenu()
 
     CMM_SET_LV(cmmId, lvl);
     CMM_ADD_POINT(cmmId, 9999);
+}
+
+void ConfidantRankUpMenu()
+{
+    int cmmId = SelectConfidantId();
+    if (cmmId == -1)
+        return;
+
+    if (!CMM_EXIST(cmmId))
+    {
+        CMM_OPEN(cmmId);
+    }
+
+    int nextLvl = CMM_GET_LV(cmmId) + 1;
+    if (nextLvl > 10)
+        nextLvl = 10;
+
+    CMM_RANKUP(cmmId, nextLvl, 1);
+    CMM_SET_LV(cmmId, nextLvl);
+    CMM_ADD_POINT(cmmId, 9999);
+}
+
+void ConfidantUnlockMenu()
+{
+    int cmmId = SelectConfidantId();
+    if (cmmId == -1)
+        return;
+
+    if (!CMM_EXIST(cmmId))
+    {
+        CMM_OPEN(cmmId);
+    }
+    CMM_ADD_POINT(cmmId, 9999);
+}
+
+void ConfidantMaxAll()
+{
+    if (SystemMenu(Message_ConfidantMaxAll, Options_YesNo) != 0)
+        return;
+
+    for (int id = 1; id <= 21; id++)
+    {
+        if (!CMM_EXIST(id))
+            CMM_OPEN(id);
+        CMM_SET_LV(id, 10);
+        CMM_ADD_POINT(id, 9999);
+    }
+
+    /* Royal Start */
+    if (!CMM_EXIST(33))
+        CMM_OPEN(33);
+    CMM_SET_LV(33, 10);
+    CMM_ADD_POINT(33, 9999);
+
+    if (!CMM_EXIST(35))
+        CMM_OPEN(35);
+    CMM_SET_LV(35, 10);
+    CMM_ADD_POINT(35, 9999);
+    /* Royal End */
+
+    SystemMessage(Message_ConfidantMaxAllDone);
 }
 
 void RomanceRouteMenu()
@@ -68,13 +149,13 @@ void RomanceRouteMenu()
 
 void FriendzoneMenu()
 {
-	while (true && !PAD_CHK_PRESS(PadButton.L2))
-	{
-		int friend = NumberMenu(2, Title_ConfidantFriend);
-		if (friend == -1)
+    while (true && !PAD_CHK_PRESS(PadButton.L2))
+    {
+        int friend = NumberMenu(2, Title_ConfidantFriend);
+        if (friend == -1)
             return;
-		
-		CMM_FRIEND(friend);
-		return;
-	}
+
+        CMM_FRIEND(friend);
+        return;
+    }
 }
