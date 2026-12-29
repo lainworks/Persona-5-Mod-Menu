@@ -9,6 +9,12 @@ void StatsMenu()
         if (selection == -1)
             return;
 
+        if (selection == 5)
+        {
+            StatAddPointAndDisplay(999, 999, 999, 999, 999);
+            continue;
+        }
+
         int pointsToAdd = NumberMenu(3, Title_Points);
 
         if (pointsToAdd == -1)

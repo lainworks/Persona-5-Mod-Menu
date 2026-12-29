@@ -10,6 +10,7 @@ Charm[ref 1 3][e]
 Proficiency[ref 2 4][e]
 Guts[ref 3 5][e]
 Kindness[ref 4 6][e]
+Max All Stats[ref 5 7][e]
 
 [dlg GENERIC_HELP_2]
 Increase your [clr 26]Knowledge[clr 0] stat
@@ -35,6 +36,11 @@ Increase your [clr 26]Guts[clr 0] stat
 Increase your [clr 26]Kindness[clr 0] stat
 [n]by the specified number of
 [n]points.[e]
+
+[dlg GENERIC_HELP_7]
+Max out Knowledge, Charm,
+[n]Proficiency, Guts, and Kindness
+[n]all at once.[e]
 
 [dlg Message_StatsPoints]
 Add how many points?
