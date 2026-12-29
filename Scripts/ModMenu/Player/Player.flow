@@ -57,6 +57,9 @@ void PlayerMenu()
                 PlayerSetLevel();
                 break;
             /* Royal End */
+            case 11:
+                ActivePartyMenu();
+                break;
         }
     }
 }
@@ -129,3 +132,24 @@ void PlayerSetLevel()
     }
 }
 /* Royal End */
+
+void ActivePartyMenu()
+{
+    while (true && !PAD_CHK_PRESS(PadButton.L2))
+    {
+        int action = NameMenu(Title_ActiveParty, Options_ActiveParty);
+        if (action == -1)
+            return;
+
+        SetConfidantNames();
+        int sel = NameMenu(Title_Units, Options_UnitsNoJoker);
+        if (sel == -1)
+            continue;
+
+        int memberId = sel + 2;
+        if (action == 0)
+            PARTY_IN(memberId);
+        else if (action == 1)
+            PARTY_OUT(memberId);
+    }
+}

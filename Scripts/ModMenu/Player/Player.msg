@@ -16,6 +16,7 @@ Social Stats[ref 7 9][e]
 Confidants[ref 8 10][e]
 Set Security Level[ref 9 11][e]
 Set Character Level[ref 10 12][e]// Royal
+Manage Active Party[ref 11 13][e]
 
 [dlg GENERIC_HELP_2]
 Change Joker's field GAP/GMD,
@@ -65,6 +66,10 @@ Set the percentage of the Palace
 Set the level (1 - 99) of Joker
 [n]or any party member.[e]// Royal
 
+[dlg GENERIC_HELP_13]
+Add or remove party members
+[n]from your active battle party.[e]
+
 [dlg Title_Yen]
 Add Yen (7 Digits)[w][e]
 
@@ -73,3 +78,10 @@ Security Level (3 Digits)[w][e]
 
 [dlg Title_Level]
 Character Level (2 Digits)[w][e]
+
+[dlg Title_ActiveParty]
+Manage Active Party[w][e]
+
+[sel Options_ActiveParty]
+Add to Party[e]
+Remove from Party[e]
