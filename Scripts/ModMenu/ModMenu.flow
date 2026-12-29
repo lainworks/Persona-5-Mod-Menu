@@ -50,7 +50,7 @@ void ModMenuDisplay()
                 return;
             case 0:
                 CallOriginalSquareMenu();
-                break;
+                return;
             case 1:
                 // ModMenu/Player/Player.flow
                 PlayerMenu();
