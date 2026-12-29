@@ -33,6 +33,33 @@ void RoyalMenu()
             case 5:
                 CALL_DAIFUGOU();
                 break;
+            case 6:
+                SET_COMBINE_SPECIAL_MODE(0);
+                CALL_COMBINE_SHOP();
+                break;
+            case 7:
+                BIT_ON(0x40000000 + 496);
+                SET_COMBINE_SPECIAL_MODE(1);
+                CALL_COMBINE_SHOP();
+                SET_COMBINE_SPECIAL_MODE(0);
+                BIT_OFF(0x40000000 + 496);
+                break;
+            case 8:
+                CALL_MEMENTOS_SHOP();
+                break;
+            case 9:
+                if (CALL_CHALLENGE_BTL_SEL() == 1)
+                {
+                    FLD_PARTY_STATUS_SAVE();
+                    RECOVERY_ALL();
+                    PREPARE_FIELDBATTLE(0);
+                    CALL_FIELDBATTLE();
+                    FLD_PARTY_HPSP_LOAD();
+                }
+                break;
+            case 10:
+                START_AWARD_VIEWER2(0);
+                break;
         }
     }
 }
