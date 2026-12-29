@@ -12,7 +12,7 @@ void CallOriginalSquareMenu()
 	auto_recover();
 	/* Vanilla End */
 	/* Royal Start */
-	at_dng_square_menu();
+	at_dng_square_menu_original();
 	/* Royal End */
 }
 
@@ -29,6 +29,226 @@ void at_dng_start_menu_hook()
     }
     else
     {
-        at_dng_start_menu();
+        at_dng_start_menu_original();
     }
+}
+
+void at_dng_square_menu_original()
+{
+    int var1;
+    int var2;
+    int var6;
+    int var3;
+    int var4;
+    int var7;
+    int var0;
+    int var5;
+    var1 = 0;
+    var2 = 0;
+    var6 = 0;
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 1));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 2));
+    var2 = GET_OR(var2, GET_L_SHIFT(1, 2));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 3));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 4));
+    var2 = GET_OR(var2, GET_L_SHIFT(1, 4));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 5));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 6));
+    var2 = GET_OR(var2, GET_L_SHIFT(1, 6));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 7));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 8));
+    var2 = GET_OR(var2, GET_L_SHIFT(1, 8));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 9));
+    var1 = GET_OR(var1, GET_L_SHIFT(1, 10));
+    var2 = GET_OR(var2, GET_L_SHIFT(1, 10));
+
+    if (CMM_CHECK_ENABLE_FUNC(11) == 1)
+    {
+        var3 = (12288 + 103);
+        var4 = GET_ITEM_NUM(var3);
+
+        if ((FLD_CHECK_USABLE_SNEAKING_ITEM(var3) == 0) && (var4 >= 1))
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 1));
+        }
+        else
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 2));
+        }
+
+        SET_MSG_VAR(0, var3, 5);
+    }
+
+    if (CMM_CHECK_ENABLE_FUNC(14) == 1)
+    {
+        var3 = (12288 + 105);
+        var4 = GET_ITEM_NUM(var3);
+
+        if ((FLD_CHECK_USABLE_SNEAKING_ITEM(var3) == 0) && (var4 >= 1))
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 3));
+        }
+        else
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 4));
+        }
+
+        SET_MSG_VAR(1, var3, 5);
+    }
+
+    if (CMM_CHECK_ENABLE_FUNC(14) == 1)
+    {
+        var3 = (12288 + 340);
+        var4 = GET_ITEM_NUM(var3);
+
+        if ((FLD_CHECK_USABLE_SNEAKING_ITEM(var3) == 0) && (var4 >= 1))
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 5));
+        }
+        else
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 6));
+        }
+
+        SET_MSG_VAR(2, var3, 5);
+    }
+
+    if (CMM_CHECK_ENABLE_FUNC(11) == 1)
+    {
+        var3 = (12288 + 101);
+        var4 = GET_ITEM_NUM(var3);
+
+        if ((FLD_CHECK_USABLE_SNEAKING_ITEM(var3) == 0) && (var4 >= 1))
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 7));
+        }
+        else
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 8));
+        }
+
+        SET_MSG_VAR(3, var3, 5);
+    }
+
+    if (CMM_CHECK_ENABLE_FUNC(11) == 1)
+    {
+        var3 = (12288 + 106);
+        var4 = GET_ITEM_NUM(var3);
+
+        if ((FLD_CHECK_USABLE_SNEAKING_ITEM(var3) == 0) && (var4 >= 1))
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 9));
+        }
+        else
+        {
+            var1 = GET_XOR(var1, GET_L_SHIFT(1, 10));
+        }
+
+        SET_MSG_VAR(4, var3, 5);
+    }
+
+    var7 = 1;
+    at_dng_square_menu_original_21:
+
+    if (var6 == 0)
+    {
+        SEL_DEFKEY(14, 20);
+        SEL_HERO_MASK(var1);
+        SEL_HERO_NOTSEL(var2);
+        var0 = SEL_HERO(18, var7);
+        var7 = 0;
+
+        if (var0 == 0)
+        {
+            FLD_PTY_PANEL_SET_VISIBLE(1);
+            var5 = FLD_CHECK_AUTO_RECOVER();
+
+            if (var5 == 0)
+            {
+                var5 = FLD_SIMPLE_SYS_MSG(175, 1, 1);
+
+                if (var5 == 1)
+                {
+                    FLD_USE_AUTO_RECOVER();
+                    var6 = 1;
+                }
+                else
+                {
+                    FLD_PTY_PANEL_SET_VISIBLE(0);
+                }
+
+            }
+            else if (var5 == 1)
+            {
+                FLD_SIMPLE_SYS_MSG(176, 0, 1);
+                FLD_PTY_PANEL_SET_VISIBLE(0);
+            }
+            else if (var5 == 2)
+            {
+                FLD_SIMPLE_SYS_MSG(177, 0, 1);
+                FLD_PTY_PANEL_SET_VISIBLE(0);
+            }
+
+        }
+        else if (var0 == 1)
+        {
+            FLD_START_SMK_BALL(0);
+            SET_ITEM_NUM((12288 + 103), (GET_ITEM_NUM((12288 + 103)) - 1));
+            var6 = 1;
+        }
+        else if (var0 == 3)
+        {
+            FLD_START_SMK_BALL(2);
+            SET_ITEM_NUM((12288 + 105), (GET_ITEM_NUM((12288 + 105)) - 1));
+            var6 = 1;
+        }
+        else if (var0 == 5)
+        {
+            FLD_START_SMK_BALL(3);
+            SET_ITEM_NUM((12288 + 340), (GET_ITEM_NUM((12288 + 340)) - 1));
+            BIT_ON((0x20000000 + 93));
+            var6 = 1;
+        }
+        else if (var0 == 7)
+        {
+            var5 = FLD_SIMPLE_SYS_MSG(19, 1, 1);
+
+            if (var5 == 1)
+            {
+                SET_ITEM_NUM((12288 + 101), (GET_ITEM_NUM((12288 + 101)) - 1));
+                at_dng_escape();
+                var6 = 1;
+            }
+
+        }
+        else if (var0 == 9)
+        {
+            FLD_START_SMK_BALL(4);
+            SET_ITEM_NUM((12288 + 106), (GET_ITEM_NUM((12288 + 106)) - 1));
+            PUTS("USE_気配消臭剤");
+            var6 = 1;
+        }
+        else if ((var0 == -1) || (var0 == 20))
+        {
+            var6 = 1;
+        }
+
+        goto at_dng_square_menu_original_21;
+    }
+
+    return;
+}
+
+void at_dng_start_menu_original()
+{
+    if (FLD_CHECK_SAVE_ENABLE())
+    {
+        FLD_PANEL_DISP(0);
+        SAVE();
+        SAVE_UI_SYNC();
+        SAVE_SYNC();
+        FLD_PANEL_DISP(1);
+    }
+
+    return;
 }

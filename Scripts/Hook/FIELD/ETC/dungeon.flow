@@ -29,6 +29,20 @@ void dng_start_menu_hook()
     }
     else
     {
-        dng_start_menu();
+        dng_start_menu_original();
     }
+}
+
+void dng_start_menu_original()
+{
+    if (FLD_CHECK_SAVE_ENABLE())
+    {
+        FLD_PANEL_DISP(0);
+        SAVE();
+        SAVE_UI_SYNC();
+        SAVE_SYNC();
+        FLD_PANEL_DISP(1);
+    }
+
+    return;
 }

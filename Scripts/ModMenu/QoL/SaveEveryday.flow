@@ -1,8 +1,41 @@
 void EveryMorning_hook()
 {
-    EveryMorning();
+    CallOriginalEveryMorning();
     if (BIT_CHK(Flag.Section5 + 452))
     {
         CALL_STAMP_SAVE(2);
     }
+}
+
+void CallOriginalEveryMorning()
+{
+    int var1;
+
+    if ((BIT_CHK((0x40000000 + 14)) == 1) && (BIT_CHK((0 + 447)) == 1))
+    {
+        var1 = GET_COUNT(356);
+        CallOriginalEveryMorning_75:
+
+        if (var1 >= 1)
+        {
+            EveryMorning_GotoResultDay();
+            var1 = (var1 - 1);
+            goto CallOriginalEveryMorning_75;
+        }
+
+        if ((((((((CHK_DAYS(5, 2) == 1) || (CHK_DAYS(6, 5) == 1)) || (CHK_DAYS(7, 9) == 1)) || (CHK_DAYS(8, 21) == 1)) || (CHK_DAYS(10, 11) == 1)) || (CHK_DAYS(11, 18) == 1)) || (CHK_DAYS(12, 18) == 1)) || (CHK_DAYS(2, 2) == 1))
+        {
+            BIT_OFF((0 + 447));
+        }
+
+        EveryMorning_Base();
+        SET_COUNT(356, -1);
+    }
+    else
+    {
+        EveryMorning_Base();
+        SET_COUNT(356, -1);
+    }
+
+    return;
 }
