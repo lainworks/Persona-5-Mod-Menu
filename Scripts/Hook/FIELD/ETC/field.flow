@@ -11,6 +11,11 @@ void CallOriginalSquareMenu()
     SUB_Call_GroupChat();
 }
 
+bool IsInDungeonOrMementos()
+{
+    return false;
+}
+
 void fld_square_menu_hook()
 {
     ModMenuDisplay();

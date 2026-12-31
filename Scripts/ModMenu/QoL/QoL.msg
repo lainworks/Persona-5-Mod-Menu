@@ -9,7 +9,8 @@ Save Now[ref 0 1][e]
 Toggle Save Anywhere (Start)[ref 1 2][e]
 Toggle VR Game Over Skip[ref 2 3][e]
 Toggle Save Everyday[ref 3 4][e]
-Full Heal (HP / SP)[ref 4 5][e]
+Confidant Status[ref 4 5][e]
+Full Heal (HP / SP)[ref 5 6][e]
 
 [dlg GENERIC_HELP_1]
 Open the Save menu right now
@@ -31,6 +32,11 @@ Automatically open the Save
 [n]morning.[e]
 
 [dlg GENERIC_HELP_5]
+View unlocked Confidant ranks,
+[n]bond points, and exact
+[n]rank-up readiness.[e]
+
+[dlg GENERIC_HELP_6]
 Fully restore HP, SP, and
 [n]ailments for the entire party.[e]
 

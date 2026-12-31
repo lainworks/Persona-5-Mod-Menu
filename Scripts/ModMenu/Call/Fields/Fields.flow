@@ -3,6 +3,12 @@ import("Fields.msg");
 
 void FieldMenu()
 {
+    if (IsInDungeonOrMementos())
+    {
+        SystemMessage(Message_WarpBlockedInDungeon);
+        return;
+    }
+
     while (true && !PAD_CHK_PRESS(PadButton.L2))
     {
         int selection = DescriptionMenu(Title_Fields, Options_Fields);

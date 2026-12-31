@@ -12,7 +12,7 @@ You can expect a full release as soon as bugs have been sufficiently fixed ([tra
 - Add a specified quantity of any item, armor, weapon etc.
 - Change your rank with any confidant (including Faith & Councillor), +1 rank up, unlock, or max all confidants
 - Add or remove active party members, and set any party member's level (Royal)
-- Quality of Life menu: toggleable Save Anywhere (quick-save with Start/+), Save Everyday morning prompt, Skip Velvet Room Game Over cutscene (straight to Retry menu), Find a Friend confidant status & warp menu (with Palace/Mementos warp guard), and Full Heal Party HP/SP
+- Quality of Life menu: toggleable Save Anywhere (quick-save with Start/+), Save Everyday morning prompt, Skip Velvet Room Game Over cutscene (straight to Retry menu), spoiler-free Confidant Status tracker (rank, bond points, and rank-up readiness), and Full Heal Party HP/SP
 - Royal Facilities Anywhere: open Velvet Room Fusion (normal & Fusion Alarm), Jose's Mementos Shop, Challenge Battles, and Thieves Den Awards from the Royal submenu
 - Change the protagonist's/team's name at any time
 - Clip through walls and explore hidden areas
@@ -81,7 +81,7 @@ In addition to loading Royal-specific fields/events/battles and toggling Royal-s
 - Setting any party member's level directly from the Player menu (`SET_HUMAN_LV`)
 - Managing Royal Confidants (Faith & Councillor) alongside rank up, unlock, and max all
 - Royal Facilities Anywhere from the Royal submenu (Velvet Room Fusion, Fusion Alarm, Jose's Mementos Shop, Challenge Battles, and Thieves Den Awards)
-- QoL submenu extensions (toggleable Save Anywhere, Save Everyday, Velvet Room Game Over skip, Find a Friend, and Full Heal Party)
+- QoL submenu extensions (toggleable Save Anywhere, Save Everyday, Velvet Room Game Over skip, Confidant Status, and Full Heal Party)
 
 Planned / future Royal additions:
 - Use of the Thieves Tool menu in palaces/mementos (replaces the Auto-Recover function from PS3)

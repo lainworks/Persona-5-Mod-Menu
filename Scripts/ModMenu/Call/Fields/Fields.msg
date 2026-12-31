@@ -1,6 +1,10 @@
 ﻿[msg Fields]
 [w][e]
 
+[dlg Message_WarpBlockedInDungeon]
+Warping is disabled while inside
+[n]a Palace or Mementos.[w][e]
+
 [dlg Title_Fields]
 Call Field[w][e]
 

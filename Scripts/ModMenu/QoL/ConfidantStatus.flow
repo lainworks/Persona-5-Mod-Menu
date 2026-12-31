@@ -1,0 +1,120 @@
+import("ConfidantStatus.msg");
+
+void SetConfidantVar(int slot, int cmmId)
+{
+    SET_MSG_VAR(slot, CMM_GET_LV(cmmId), 0);
+}
+
+void ConfidantStatusMenu()
+{
+    while (true && !PAD_CHK_PRESS(PadButton.L2))
+    {
+        SetConfidantVar(0, 8);    // Ryuji (Chariot)
+        SetConfidantVar(1, 7);    // Ann (Lovers)
+        SetConfidantVar(2, 5);    // Yusuke (Emperor)
+        SetConfidantVar(3, 3);    // Makoto (Priestess)
+        SetConfidantVar(4, 10);   // Futaba (Hermit)
+        SetConfidantVar(5, 4);    // Haru (Empress)
+        SetConfidantVar(6, 6);    // Sojiro (Hierophant)
+        SetConfidantVar(7, 14);   // Takemi (Death)
+        SetConfidantVar(8, 15);   // Kawakami (Temperance)
+        SetConfidantVar(9, 11);   // Chihaya (Fortune)
+        SetConfidantVar(10, 13);  // Iwai (Hanged Man)
+        SetConfidantVar(11, 16);  // Ohya (Devil)
+        SetConfidantVar(12, 17);  // Shinya (Tower)
+        SetConfidantVar(13, 18);  // Hifumi (Star)
+        SetConfidantVar(14, 19);  // Mishima (Moon)
+        SetConfidantVar(15, 20);  // Yoshida (Sun)
+        SetConfidantVar(16, 9);   // Akechi (Justice)
+        /* Royal Start */
+        SetConfidantVar(17, 33);  // Yoshizawa (Faith)
+        SetConfidantVar(18, 35);  // Maruki (Councillor)
+        /* Royal End */
+        SetConfidantVar(19, 12);  // Twins (Strength)
+
+        int mask = 0;
+        if (!CMM_EXIST(8))  mask = mask + 1;
+        if (!CMM_EXIST(7))  mask = mask + 2;
+        if (!CMM_EXIST(5))  mask = mask + 4;
+        if (!CMM_EXIST(3))  mask = mask + 8;
+        if (!CMM_EXIST(10)) mask = mask + 16;
+        if (!CMM_EXIST(4))  mask = mask + 32;
+        if (!CMM_EXIST(6))  mask = mask + 64;
+        if (!CMM_EXIST(14)) mask = mask + 128;
+        if (!CMM_EXIST(15)) mask = mask + 256;
+        if (!CMM_EXIST(11)) mask = mask + 512;
+        if (!CMM_EXIST(13)) mask = mask + 1024;
+        if (!CMM_EXIST(16)) mask = mask + 2048;
+        if (!CMM_EXIST(17)) mask = mask + 4096;
+        if (!CMM_EXIST(18)) mask = mask + 8192;
+        if (!CMM_EXIST(19)) mask = mask + 16384;
+        if (!CMM_EXIST(20)) mask = mask + 32768;
+        if (!CMM_EXIST(9))  mask = mask + 65536;
+        /* Royal Start */
+        if (!CMM_EXIST(33)) mask = mask + 131072;
+        if (!CMM_EXIST(35)) mask = mask + 262144;
+        /* Royal End */
+        if (!CMM_EXIST(12)) mask = mask + 524288;
+
+        if (mask == 1048575)
+        {
+            SystemMessage(Message_NoConfidantsUnlocked);
+            return;
+        }
+
+        SEL_GENERIC_MASK(mask, 0);
+        int sel = NameMenu(Title_ConfidantStatus, Options_ConfidantStatus);
+        switch (sel)
+        {
+            case -1:
+                return;
+            case 0:  ShowConfidantStatus(8);  break;
+            case 1:  ShowConfidantStatus(7);  break;
+            case 2:  ShowConfidantStatus(5);  break;
+            case 3:  ShowConfidantStatus(3);  break;
+            case 4:  ShowConfidantStatus(10); break;
+            case 5:  ShowConfidantStatus(4);  break;
+            case 6:  ShowConfidantStatus(6);  break;
+            case 7:  ShowConfidantStatus(14); break;
+            case 8:  ShowConfidantStatus(15); break;
+            case 9:  ShowConfidantStatus(11); break;
+            case 10: ShowConfidantStatus(13); break;
+            case 11: ShowConfidantStatus(16); break;
+            case 12: ShowConfidantStatus(17); break;
+            case 13: ShowConfidantStatus(18); break;
+            case 14: ShowConfidantStatus(19); break;
+            case 15: ShowConfidantStatus(20); break;
+            case 16: ShowConfidantStatus(9);  break;
+            /* Royal Start */
+            case 17: ShowConfidantStatus(33); break;
+            case 18: ShowConfidantStatus(35); break;
+            /* Royal End */
+            case 19: ShowConfidantStatus(12); break;
+        }
+    }
+}
+
+void ShowConfidantStatus(int cmmId)
+{
+    int rank = CMM_GET_LV(cmmId);
+    SET_MSG_VAR(0, rank, 0);
+    SET_MSG_VAR(1, CMM_GET_POINT(cmmId), 0);
+    SET_MSG_VAR(2, CMM_GET_NEXT_POINT(cmmId), 0);
+
+    if (!CMM_EXIST(cmmId))
+    {
+        SystemMessage(Message_ConfidantNotUnlocked);
+    }
+    else if (rank >= 10)
+    {
+        SystemMessage(Message_ConfidantMaxRank);
+    }
+    else if (CMM_CHK_LVUP(cmmId) == 1)
+    {
+        SystemMessage(Message_ConfidantReadyUp);
+    }
+    else
+    {
+        SystemMessage(Message_ConfidantNotReady);
+    }
+}

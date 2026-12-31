@@ -16,6 +16,11 @@ void CallOriginalSquareMenu()
 	/* Royal End */
 }
 
+bool IsInDungeonOrMementos()
+{
+    return true;
+}
+
 void at_dng_square_menu_hook()
 {
     ModMenuDisplay();

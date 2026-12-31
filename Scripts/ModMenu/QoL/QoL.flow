@@ -1,4 +1,5 @@
 import("QoL.msg");
+import("ConfidantStatus.flow");
 
 void QoLMenu()
 {
@@ -22,6 +23,9 @@ void QoLMenu()
                 ToggleQoLFlag(Flag.Section5 + 452);
                 break;
             case 4:
+                ConfidantStatusMenu();
+                return;
+            case 5:
                 RECOVERY_ALL();
                 SystemMessage(Message_FullHealDone);
                 break;

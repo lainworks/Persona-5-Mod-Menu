@@ -72,9 +72,11 @@ Toggle quality-of-life mods
 [n]skip options, and more.[e]
 
 [dlg Message_About]
-[clr 9]Persona 5 Mod Menu[clr 0] by [clr 6]ShrineFox[clr 0]
+[clr 9]Persona 5 Royal Mod Menu Fork[clr 0]
 // Version
-[n][clr 1]github.com/Shrinefox/Persona-5-Mod-Menu[clr 0][w][e]
+[n]by [clr 6]lainworks[clr 0] (based on [clr 6]ShrineFox[clr 0])[w][e]
+[clr 1]github.com/lainworks/Persona-5-Mod-Menu[clr 0]
+[n]github.com/Shrinefox/Persona-5-Mod-Menu[w][e]
 Created using [clr 1]TGE[clr 0]'s [clr 1]Atlus-Script-Tools[clr 0].
 [n]github.com/tge-was-taken/Atlus-Script-Tools[w][e]
 For more information, visit:
